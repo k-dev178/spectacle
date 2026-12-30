@@ -14,7 +14,7 @@ _Spectacle users have recommended [Rectangle](https://github.com/rxhanson/Rectan
 
 ## System requirements
 
-Spectacle [0.8.6][1] is the last version to support Mac OS X 10.7; future releases will only support 10.9 or greater. Folks wishing to stay on 10.7 should download [0.8.6][1]. Those looking for a version of Spectacle that supports 10.6 can still download [0.7][2].
+Spectacle [0.8.6][1] is the last version to support Mac OS X 10.7; the universal build in this checkout requires macOS 10.13 or later on Intel and macOS 11 or later on Apple silicon. Folks wishing to stay on 10.7 should download [0.8.6][1]. Those looking for a version of Spectacle that supports 10.6 can still download [0.7][2].
 
 ## Keyboard Shortcuts
 
@@ -93,7 +93,13 @@ Once Carthage builds Spectacle's dependencies open the Xcode project:
 
     $ open Spectacle.xcodeproj
 
-After Xcode finishes loading the workspace press &#8984;R to run Spectacle.
+Press &#8984;R to run Spectacle on the current Mac. For a universal release, use Xcode 12.2 or later with the macOS 11 SDK or later and a Sparkle framework containing both arm64 and x86_64. Build the app target from the repository root:
+
+    xcodebuild -project Spectacle.xcodeproj -target Spectacle -configuration Release ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO SYMROOT="$PWD/build" build
+    lipo -archs build/Release/Spectacle.app/Contents/MacOS/Spectacle
+    lipo -archs build/Release/Spectacle.app/Contents/Frameworks/Sparkle.framework/Sparkle
+
+Both commands should report arm64 and x86_64.
 
 # License
 

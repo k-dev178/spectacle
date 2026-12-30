@@ -140,13 +140,17 @@ static const NSEventModifierFlags kCocoaModifierFlagsMask = (NSControlKeyMask
   [self setNeedsDisplay:YES];
 }
 
-- (void)drawRect:(NSRect)rect
+- (void)drawRect:(NSRect)dirtyRect
 {
-  CGFloat radius = NSHeight(rect) / 2.0f;
-  [self _drawBorderInRect:rect withRadius:radius];
-  [self _drawBackgroundInRect:rect withRadius:radius];
-  [self _drawBadgeInRect:rect];
-  [self _drawLabelInRect:rect];
+  NSRect bounds = self.bounds;
+  CGFloat radius = NSHeight(bounds) / 2.0f;
+  [NSGraphicsContext saveGraphicsState];
+  NSRectClip(bounds);
+  [self _drawBorderInRect:bounds withRadius:radius];
+  [self _drawBackgroundInRect:bounds withRadius:radius];
+  [self _drawBadgeInRect:bounds];
+  [self _drawLabelInRect:bounds];
+  [NSGraphicsContext restoreGraphicsState];
 }
 
 - (void)_startRecording
